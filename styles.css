@@ -1,25 +1,28 @@
 /* ===== CSS VARIABLES ===== */
 :root {
-    --primary-color: #6366f1;
-    --secondary-color: #8b5cf6;
-    --accent-color: #06b6d4;
-    --success-color: #10b981;
-    --warning-color: #f59e0b;
-    --danger-color: #ef4444;
-    --dark-color: #1e293b;
-    --light-color: #f8fafc;
-    --gray-100: #f1f5f9;
-    --gray-200: #e2e8f0;
-    --gray-300: #cbd5e1;
-    --gray-600: #475569;
-    --gray-800: #1e293b;
-    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    /* Sober dark palette: warm stone monochrome (no saturated accents) */
+    --primary-color: #44403c;
+    --secondary-color: #57534e;
+    --accent-color: #78716c;
+    --success-color: #3f6212;
+    --warning-color: #57534e;
+    --danger-color: #991b1b;
+    --dark-color: #0c0a09;
+    --light-color: #fafaf9;
+    --gray-100: #f5f5f4;
+    --gray-200: #e7e5e4;
+    --gray-300: #d6d3d1;
+    --gray-600: #57534e;
+    --gray-800: #292524;
+    /* Darker, higher-contrast warm charcoal background */
+    --gradient-primary: linear-gradient(135deg, #0c0a09 0%, #1c1917 100%);
+    --gradient-secondary: linear-gradient(135deg, #44403c 0%, #57534e 100%);
+    --gradient-accent: linear-gradient(135deg, #e7e5e4 0%, #d6d3d1 100%);
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --navbar-height: 76px;
 }
 
 /* ===== RESET AND BASE STYLES ===== */
@@ -29,17 +32,27 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    /* Offset for the fixed navbar when jumping to a section */
+    scroll-padding-top: var(--navbar-height);
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
     color: var(--gray-800);
-    scroll-behavior: smooth;
     overflow-x: hidden;
+}
+
+::selection {
+    background: var(--primary-color);
+    color: #fff;
 }
 
 /* ===== NAVBAR STYLES ===== */
 .navbar-custom {
-    background: rgba(30, 41, 59, 0.95) !important;
+    background: rgba(12, 10, 9, 0.95) !important;
     backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
@@ -50,7 +63,7 @@ body {
 .navbar-brand {
     font-weight: 800;
     font-size: 1.75rem;
-    background: var(--gradient-success);
+    background: var(--gradient-accent);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -78,30 +91,499 @@ body {
 }
 
 .navbar-nav .nav-link.active {
-    background: var(--gradient-success);
-    color: white !important;
+    background: var(--gradient-accent);
+    color: var(--dark-color) !important;
     box-shadow: var(--shadow-md);
 }
 
-/* ===== HERO SECTION ===== */
+/* ===== SECTIONS (shared "hero" look) ===== */
 .hero-section {
     background: var(--gradient-primary);
-    min-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
+    padding: calc(var(--navbar-height) + 2rem) 0 5rem;
 }
 
+/* Only the home hero fills the viewport; the rest size to their content */
+#home {
+    min-height: 100vh;
+}
+
+/* Decorative dots layer. Content must sit above it, otherwise
+   the layer swallows clicks (that was the old z-index: -1 bug). */
 .hero-section::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%2364b5f6" opacity="0.1"/><circle cx="80" cy="40" r="1.5" fill="%23a5d6a7" opacity="0.08"/><circle cx="40" cy="80" r="1" fill="%23ffb74d" opacity="0.09"/><circle cx="90" cy="10" r="1" fill="%23f48fb1" opacity="0.07"/></svg>');
+    inset: 0;
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffffff" opacity="0.07"/><circle cx="80" cy="40" r="1.5" fill="%23ffffff" opacity="0.05"/><circle cx="40" cy="80" r="1" fill="%23ffffff" opacity="0.06"/><circle cx="90" cy="10" r="1" fill="%23ffffff" opacity="0.04"/></svg>');
     background-size: cover;
-    /* ¡LA SOLUCIÓN! problema xq no accesa los links */
-    z-index: -1; 
+    pointer-events: none;
+}
+
+.hero-section > .container,
+.hero-section > .container-md {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    color: #fff;
+}
+
+.hero-content .lead {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Body copy that sits directly on the dark section background
+   (About paragraphs are not inside .hero-content, so they inherited
+   the dark body text color and were invisible on dark backgrounds) */
+.hero-section .lead,
+#about .col-lg-6 > p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-section h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+}
+
+/* ===== BUTTONS ===== */
+.btn-hero,
+.btn-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--dark-color);
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-hero:hover,
+.btn-project:hover {
+    color: var(--dark-color);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-project {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+}
+
+.btn-project.btn-code {
+    background: var(--dark-color);
+    color: #fff;
+}
+
+/* ===== SKILLS ===== */
+.skill-item {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    height: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.skill-item i {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.skill-item h5 {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.35rem;
+}
+
+.skill-item p {
+    color: var(--gray-600);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.skill-html    { color: #e34f26; }
+.skill-css     { color: #1572b6; }
+.skill-python  { color: #3776ab; }
+.skill-bootstrap { color: #7952b3; }
+.skill-flask   { color: #292524; }
+.skill-mysql   { color: #00758f; }
+
+/* ===== COURSES CAROUSEL ===== */
+.card-modern {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.card-modern .card-img-top {
+    /* Full certificate image at its natural aspect ratio.
+       A fixed height + object-fit: cover cropped out the headings
+       (and seals/signatures) of these certificate screenshots. */
+    height: auto;
+    display: block;
+}
+
+.card-modern .card-title {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.card-modern .card-text {
+    color: var(--gray-600);
+}
+
+.carousel-modern .carousel-control-prev-icon,
+.carousel-modern .carousel-control-next-icon {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    padding: 1.25rem;
+}
+
+/* ===== PROJECTS ===== */
+.project-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.project-card h4 {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.75rem;
+}
+
+.project-card p {
+    color: var(--gray-600);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.tech-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    margin: 0 0.35rem 0.5rem 0;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary-color);
+}
+
+.tech-badge.badge-cyan { background: var(--accent-color); color: #fff; }
+.tech-badge.badge-green { background: var(--success-color); }
+
+/* ===== PROFILE ===== */
+.profile-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    max-width: 620px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--gray-200);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.25rem;
+}
+
+.profile-card h3 {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.profile-quote {
+    color: var(--gray-600);
+    font-style: italic;
+    margin: 1rem 0 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+/* ===== FAQ ACCORDION ===== */
+.accordion-modern .accordion-item {
+    border: none;
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-md);
+}
+
+.accordion-modern .accordion-button {
+    font-weight: 600;
+    color: var(--dark-color);
+    background: #fff;
+}
+
+.accordion-modern .accordion-button:not(.collapsed) {
+    background: var(--gray-100);
+    color: var(--primary-color);
+    box-shadow: none;
+}
+
+.accordion-modern .accordion-body {
+    color: var(--gray-600);
+    background: #fff;
+}
+
+/* ===== CONTACT ===== */
+.contact-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--shadow-md);
+    color: var(--gray-800);
+}
+
+.contact-card h4 {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.contact-info-item i {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-top: 0.2rem;
+}
+
+.contact-info-item a {
+    color: var(--gray-800);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-info-item a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--dark-color);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 1.5rem 0;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1030;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* ===== RUNNABLE EXAMPLES (Pyodide) ===== */
+.example-box {
+    background: var(--dark-color);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-md);
+}
+
+.example-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.example-box .run-example {
+    color: #d6d3d1;
+    border: 1px solid #d6d3d1;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.example-box .run-example:hover:not(:disabled) {
+    background: #d6d3d1;
+    color: var(--dark-color);
+}
+
+.example-box .run-example:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.example-code {
+    margin: 0;
+    color: #e7e5e4;
+    font-size: 0.85rem;
+    overflow-x: auto;
+}
+
+.example-code code {
+    color: inherit;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+}
+
+.example-output {
+    background: rgba(255, 255, 255, 0.08);
+    color: #d6d3d1;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+}
+
+.example-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-link {
+        margin: 0.25rem 0;
+    }
+
+    .hero-section {
+        padding-top: calc(var(--navbar-height) + 4rem);
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Stacked hero: keep the text/button column off the photo below it */
+    #home .row > .col-lg-6:first-child {
+        margin-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .skill-item i {
+        font-size: 2rem;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
 }

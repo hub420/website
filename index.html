@@ -1,23 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Allen Suarez - Web Developer Portfolio</title>
-    
+    <meta name="description" content="Allen Suarez - Web developer from Costa Rica. Python, Flask, HTML, CSS and Bootstrap. Projects, courses and FAQ.">
+    <meta name="theme-color" content="#0c0a09">
+    <link rel="canonical" href="https://allensuarez.com/">
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Allen Suarez - Web Developer Portfolio">
+    <meta property="og:description" content="Web developer from Costa Rica. Python, Flask, HTML, CSS and Bootstrap. Projects, courses and FAQ.">
+    <meta property="og:url" content="https://allensuarez.com/">
+    <meta property="og:image" content="https://allensuarez.com/img/fondo.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Allen Suarez - Web Developer Portfolio">
+    <meta name="twitter:description" content="Web developer from Costa Rica. Python, Flask, HTML, CSS and Bootstrap.">
+    <meta name="twitter:image" content="https://allensuarez.com/img/fondo.webp">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Without JS the .fade-up elements would stay hidden -->
+    <noscript><style>.fade-up { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 
 <body>
@@ -25,9 +42,10 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#home">
-                <i class="fas fa-code me-2"></i>AllenTools
+                <i class="fas fa-code me-2" aria-hidden="true"></i>AllenTools
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -62,33 +80,29 @@
                 <div class="col-lg-6">
                     <div class="hero-content fade-up">
                         <h1>
-                            <i class="fas fa-laptop-code me-3"></i>
+                            <i class="fas fa-laptop-code me-3" aria-hidden="true"></i>
                             Web Developer
                         </h1>
                         <p class="lead">
                             Actively working on self-improvement as an individual. I believe that with sufficient dedication and perseverance, I can attain my goals. One of my primary objectives is to become a proficient programmer.
                         </p>
                         <div class="hero-buttons">
-                            <a href="https://github.com/hub420" target="_blank" class="btn-hero">
-                                <i class="fab fa-github"></i>
+                            <a href="https://github.com/hub420" target="_blank" rel="noopener noreferrer" class="btn-hero">
+                                <i class="fab fa-github" aria-hidden="true"></i>
                                 View GitHub
                             </a>
-            
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 d-flex align-items-center justify-content-center">
-                    <img class="img-fluid w-75 d-none d-sm-block" src="img/fondo.jpg" alt="...">
-                </div>
-                <div class="col-lg-6 text-center">
-                    <div class="hero-floating fade-up">
-                        <i class="fas fa-code" style="font-size: 12rem; color: rgba(255,255,255,0.1);"></i>
-                    </div>
+                <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                    <img class="img-fluid w-75 d-none d-sm-block rounded-4 shadow-lg" src="img/fondo.webp"
+                         width="1200" height="801" fetchpriority="high"
+                         alt="Allen Suarez's web development workspace">
                 </div>
             </div>
         </div>
     </section>
-    
+
 
     <!-- About Section -->
     <section id="about" class="hero-section">
@@ -98,7 +112,7 @@
                     <h2 class="section-title">Learn the Fundamentals</h2>
                     <p class="section-subtitle">Building strong foundations in web development</p>
                     <p class="lead">
-                        I began learning programming as a hobby in 2019. However, in mid-June of 2022, I decided to dedicate all my time to this pursuit. I have been studying HTML, CSS, Bootstrap, MySQL, Python 3, as well as frameworks like VSCode and Sublime Text Editor.
+                        I began learning programming as a hobby in 2019. However, in mid-June of 2022, I decided to dedicate all my time to this pursuit. I have been studying HTML, CSS, Bootstrap, MySQL, Python 3, as well as tools like VS Code and Sublime Text.
                     </p>
                     <p>
                         While the list may be short, the amount of information is overwhelming, yet not impossible to learn or continue learning. Every day brings new challenges and opportunities to grow as a developer.
@@ -108,30 +122,44 @@
                     <div class="row g-4">
                         <div class="col-6">
                             <div class="skill-item">
-                                <i class="fab fa-html5 skill-html"></i>
+                                <i class="fab fa-html5 skill-html" aria-hidden="true"></i>
                                 <h5>HTML5</h5>
                                 <p>Semantic markup and structure</p>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="skill-item">
-                                <i class="fab fa-css3-alt skill-css"></i>
+                                <i class="fab fa-css3-alt skill-css" aria-hidden="true"></i>
                                 <h5>CSS3</h5>
                                 <p>Styling and responsive design</p>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="skill-item">
-                                <i class="fab fa-python skill-python"></i>
+                                <i class="fab fa-python skill-python" aria-hidden="true"></i>
                                 <h5>Python</h5>
                                 <p>Backend development and automation</p>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="skill-item">
-                                <i class="fab fa-bootstrap skill-bootstrap"></i>
+                                <i class="fab fa-bootstrap skill-bootstrap" aria-hidden="true"></i>
                                 <h5>Bootstrap</h5>
                                 <p>Rapid UI development</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="skill-item">
+                                <i class="fas fa-flask skill-flask" aria-hidden="true"></i>
+                                <h5>Flask</h5>
+                                <p>Python web applications</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="skill-item">
+                                <i class="fas fa-database skill-mysql" aria-hidden="true"></i>
+                                <h5>MySQL</h5>
+                                <p>Relational databases</p>
                             </div>
                         </div>
                     </div>
@@ -147,17 +175,18 @@
                 <h2 class="section-title">My Learning Journey</h2>
                 <p class="section-subtitle">Continuous learning through various platforms</p>
             </div>
-            
+
             <div class="row justify-content-center">
                 <div class="col-lg-6">
                     <div id="coursesCarousel" class="carousel slide carousel-modern" data-bs-ride="carousel" data-bs-interval="4000">
                         <div class="carousel-inner">
                             <div class="carousel-item active">
                                 <div class="card card-modern">
-                                    <img src="img\Bootst.jpg" class="card-img-top" alt="Bootstrap Course">
+                                    <img src="img/Bootst.webp" class="card-img-top" alt="Bootstrap course on Udemy"
+                                         width="900" height="669" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <h5 class="card-title">
-                                            <i class="fab fa-bootstrap me-2 text-primary"></i>
+                                            <i class="fab fa-bootstrap me-2 text-primary" aria-hidden="true"></i>
                                             Bootstrap Course - Udemy
                                         </h5>
                                         <p class="card-text">
@@ -168,10 +197,11 @@
                             </div>
                             <div class="carousel-item">
                                 <div class="card card-modern">
-                                    <img src="img\GitHub.jpg" class="card-img-top" alt="GitHub Course">
+                                    <img src="img/GitHub.webp" class="card-img-top" alt="Version control with GitHub on YouTube"
+                                         width="900" height="669" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <h5 class="card-title">
-                                            <i class="fab fa-youtube me-2 text-danger"></i>
+                                            <i class="fab fa-youtube me-2 text-danger" aria-hidden="true"></i>
                                             Version Control - YouTube
                                         </h5>
                                         <p class="card-text">
@@ -182,10 +212,11 @@
                             </div>
                             <div class="carousel-item">
                                 <div class="card card-modern">
-                                    <img src="img/python.png" class="card-img-top" alt="Python Course">
+                                    <img src="img/python.webp" class="card-img-top" alt="Python programming course on SoloLearn"
+                                         width="900" height="635" loading="lazy" decoding="async">
                                     <div class="card-body">
                                         <h5 class="card-title">
-                                            <i class="fab fa-python me-2 text-warning"></i>
+                                            <i class="fab fa-python me-2 text-warning" aria-hidden="true"></i>
                                             Python Programming - SoloLearn
                                         </h5>
                                         <p class="card-text">
@@ -195,11 +226,13 @@
                                 </div>
                             </div>
                         </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#coursesCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon"></span>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#coursesCarousel" data-bs-slide="prev" aria-label="Previous slide">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
                         </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#coursesCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon"></span>
+                        <button class="carousel-control-next" type="button" data-bs-target="#coursesCarousel" data-bs-slide="next" aria-label="Next slide">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
                         </button>
                     </div>
                 </div>
@@ -214,48 +247,56 @@
                 <h2 class="section-title">My Projects</h2>
                 <p class="section-subtitle">Real-world applications built with Python and web technologies</p>
             </div>
-            
+
             <div class="row g-4">
                 <div class="col-lg-6 fade-up">
                     <div class="project-card">
                         <div class="mb-3">
-                            <i class="fas fa-tasks fa-3x text-primary mb-3"></i>
+                            <i class="fas fa-tasks fa-3x text-primary mb-3" aria-hidden="true"></i>
                         </div>
                         <h4>To-Do List Application</h4>
                         <p>A full-featured task management application built with Python and Flask. Features include task creation, editing, completion tracking, and user authentication.</p>
-                        <a href="https://piton09.pythonanywhere.com/" target="_blank" class="btn-project">
-                            <i class="fas fa-external-link-alt"></i>
-                            View Project
-                        </a>
+                        <div>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge badge-cyan">Flask</span>
+                            <span class="tech-badge badge-green">User Auth</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://piton09.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="btn-project">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                View Project
+                            </a>
+                            <a href="https://github.com/hub420/TodolistProject" target="_blank" rel="noopener noreferrer" class="btn-project btn-code">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                View Code
+                            </a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-6 fade-up">
                     <div class="project-card">
                         <div class="mb-3">
-                            <i class="fas fa-graduation-cap fa-3x text-success mb-3"></i>
+                            <i class="fas fa-graduation-cap fa-3x text-success mb-3" aria-hidden="true"></i>
                         </div>
                         <h4>Aprendo Esto</h4>
                         <p>An educational platform designed to help users learn new concepts effectively. Built with modern web technologies and features interactive learning modules.</p>
-                        <a href="https://aprender-esto.onrender.com" target="_blank" class="btn-project">
-                            <i class="fas fa-external-link-alt"></i>
-                            View Project
-                        </a>
+                        <div>
+                            <span class="tech-badge">Web App</span>
+                            <span class="tech-badge badge-cyan">Interactive Modules</span>
+                            <span class="tech-badge badge-green">Education</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://aprender-esto.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                View Project
+                            </a>
+                            <a href="https://github.com/hub420/Aprender" target="_blank" rel="noopener noreferrer" class="btn-project btn-code">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                View Code
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <!--
-                <div class="col-lg-4 fade-up">
-                    <div class="project-card">
-                        <div class="mb-3">
-                            <i class="fas fa-palette fa-3x text-warning mb-3"></i>
-                        </div>
-                        <h4>TicosArt</h4>
-                        <p>An art showcase platform celebrating Costa Rican creativity. Features artist portfolios, artwork galleries, and an intuitive content management system.</p>
-                        <a href="https://ticosart.com" target="_blank" class="btn-project">
-                            <i class="fas fa-external-link-alt"></i>
-                            View Project
-                        </a>
-                    </div>
-                </div>-->
             </div>
         </div>
     </section>
@@ -263,20 +304,21 @@
     <!-- Profile Section -->
     <section id="profile" class="hero-section">
         <div class="container">
-            <div class="row text-center">
-                <div class="hero-content fade-up">
-                    <div class="profile-card fade-up">
-                        <img src="img/fondorock.png" class="profile-img" alt="Allen Suarez">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="profile-card fade-up text-center">
+                        <img src="img/fondorock.webp" class="profile-img" alt="Allen Suarez"
+                             width="480" height="360" loading="lazy" decoding="async">
                         <h3>Allen Suarez</h3>
                         <p class="profile-quote">
                             "When you want something, all the universe conspires in helping you to achieve it." ~ Paulo Coelho
                         </p>
                         <div class="social-links">
-                            <a href="https://www.credly.com/users/allen-suarez.b9334bf6" target="_blank" class="btn btn-outline-primary me-2">
-                                <i class="fas fa-certificate me-1"></i>Credly
+                            <a href="https://www.credly.com/users/allen-suarez.b9334bf6" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary me-2">
+                                <i class="fas fa-certificate me-1" aria-hidden="true"></i>Credly
                             </a>
-                            <a href="https://www.linkedin.com/in/allen-suarez/" target="_blank" class="btn btn-outline-primary">
-                                <i class="fab fa-linkedin me-1"></i>LinkedIn
+                            <a href="https://www.linkedin.com/in/allen-suarez/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
+                                <i class="fab fa-linkedin me-1" aria-hidden="true"></i>LinkedIn
                             </a>
                         </div>
                     </div>
@@ -298,17 +340,29 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-one">
-                                    <i class="fas fa-question-circle me-3"></i>
+                                    <i class="fas fa-question-circle me-3" aria-hidden="true"></i>
                                     Why are you learning Python?
                                 </button>
                             </h2>
                             <div id="question-one" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
                                     I have been amazed by computers and technology for as long as I can remember. I first tried to learn MS-DOS back in the early '90s. This year, I decided it was time to finish what I started back then, and Python seems to be the simplest way to create new technologies. So, I became hooked on coding.
-                                    <div class="mt-3">
-                                        <a href="https://trinket.io/python/841b94dabe" target="_blank" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-external-link-alt me-1"></i>View Example
-                                        </a>
+                                    <div class="example-box mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="example-title"><i class="fas fa-terminal me-2" aria-hidden="true"></i>Try it right here</span>
+                                            <button type="button" class="btn btn-sm run-example">
+                                                <i class="fas fa-play me-1" aria-hidden="true"></i>Run
+                                            </button>
+                                        </div>
+                                        <pre class="example-code"><code># My first steps in Python (started out with MS-DOS in the '90s!)
+goal = "become a proficient programmer"
+skills = ["HTML", "CSS", "Bootstrap", "Python"]
+
+print("My goal:", goal)
+for skill in skills:
+    print("Learning:", skill)</code></pre>
+                                        <pre class="example-output" hidden aria-live="polite"></pre>
+                                        <p class="example-note mb-0">Runs 100% in your browser (Pyodide) — edit the code above and press Run again.</p>
                                     </div>
                                 </div>
                             </div>
@@ -317,17 +371,31 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-two">
-                                    <i class="fas fa-chart-line me-3"></i>
+                                    <i class="fas fa-chart-line me-3" aria-hidden="true"></i>
                                     What's the level of your knowledge?
                                 </button>
                             </h2>
                             <div id="question-two" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
                                     Well, I might joke that I'm at an enthusiastic level 3, but I do take this seriously, and my journey is just beginning with this learning task. Every day I discover new concepts and challenge myself to improve.
-                                    <div class="mt-3">
-                                        <a href="https://trinket.io/python3/12a09bc14c" target="_blank" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-external-link-alt me-1"></i>My Choice 2
-                                        </a>
+                                    <div class="example-box mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="example-title"><i class="fas fa-terminal me-2" aria-hidden="true"></i>Try it right here</span>
+                                            <button type="button" class="btn btn-sm run-example">
+                                                <i class="fas fa-play me-1" aria-hidden="true"></i>Run
+                                            </button>
+                                        </div>
+                                        <pre class="example-code"><code>def level(days_of_practice):
+    if days_of_practice &gt;= 365:
+        return "confident"
+    if days_of_practice &gt;= 30:
+        return "enthusiastic level 3"
+    return "just getting started"
+
+# Change the numbers and press Run again!
+print("After 100 days:", level(100))
+print("After 400 days:", level(400))</code></pre>
+                                        <pre class="example-output" hidden aria-live="polite"></pre>
                                     </div>
                                 </div>
                             </div>
@@ -336,17 +404,36 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-three">
-                                    <i class="fas fa-brain me-3"></i>
+                                    <i class="fas fa-brain me-3" aria-hidden="true"></i>
                                     What's the most difficult part of this?
                                 </button>
                             </h2>
                             <div id="question-three" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
                                     Time is consuming and learning takes too much for me since my experience is limited. Challenging concepts like object-oriented programming or greedy algorithms are breathtaking, so I guess the short answer is comprehension or logic.
-                                    <div class="mt-3">
-                                        <a href="https://trinket.io/python3/7c1801586d" target="_blank" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-external-link-alt me-1"></i>Voila
-                                        </a>
+                                    <div class="example-box mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="example-title"><i class="fas fa-terminal me-2" aria-hidden="true"></i>Try it right here</span>
+                                            <button type="button" class="btn btn-sm run-example">
+                                                <i class="fas fa-play me-1" aria-hidden="true"></i>Run
+                                            </button>
+                                        </div>
+                                        <pre class="example-code"><code># The hard part: object-oriented programming
+class Programmer:
+    def __init__(self, name, language):
+        self.name = name
+        self.language = language
+
+    def code(self):
+        print(f"{self.name} writes {self.language} code")
+
+class PythonProgrammer(Programmer):
+    def __init__(self, name):
+        super().__init__(name, "Python")
+
+allen = PythonProgrammer("Allen")
+allen.code()</code></pre>
+                                        <pre class="example-output" hidden aria-live="polite"></pre>
                                     </div>
                                 </div>
                             </div>
@@ -355,17 +442,28 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-four">
-                                    <i class="fas fa-target me-3"></i>
+                                    <i class="fas fa-target me-3" aria-hidden="true"></i>
                                     What's your goal learning this?
                                 </button>
                             </h2>
                             <div id="question-four" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
                                     The ultimate goal is to achieve complete fluency in Python, similar to those seen in YouTube videos who effortlessly discuss and simultaneously write useful code, offering informed opinions.
-                                    <div class="mt-3">
-                                        <a href="https://trinket.io/python3/d8ec3618bc" target="_blank" class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-external-link-alt me-1"></i>The End
-                                        </a>
+                                    <div class="example-box mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="example-title"><i class="fas fa-terminal me-2" aria-hidden="true"></i>Try it right here</span>
+                                            <button type="button" class="btn btn-sm run-example">
+                                                <i class="fas fa-play me-1" aria-hidden="true"></i>Run
+                                            </button>
+                                        </div>
+                                        <pre class="example-code"><code># Goal: write Python fluently, like the people on YouTube
+topics = ["loops", "functions", "OOP", "Flask", "MySQL"]
+
+for i, topic in enumerate(topics, start=1):
+    print(f"Step {i}: master {topic}")
+
+print("\nOne topic at a time = fluency eventually.")</code></pre>
+                                        <pre class="example-output" hidden aria-live="polite"></pre>
                                     </div>
                                 </div>
                             </div>
@@ -383,41 +481,41 @@
                 <h2 class="section-title">Get In Touch</h2>
                 <p class="section-subtitle">Let's connect and discuss opportunities</p>
             </div>
-            <div class="hero-content fade-up">
+            <div class="row justify-content-center fade-up">
                 <div class="col-lg-8">
-                    <div class="row">
-                        <div class="col-md-6 fade-up">
+                    <div class="row g-4">
+                        <div class="col-md-6">
                             <div class="contact-card">
                                 <h4 class="mb-4">
-                                    <i class="fas fa-address-card me-3"></i>
+                                    <i class="fas fa-address-card me-3" aria-hidden="true"></i>
                                     Contact Information
                                 </h4>
                                 <div class="contact-info-item">
-                                    <i class="fas fa-map-marker-alt"></i>
+                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                     <div>
                                         <strong>Location:</strong><br>
                                         Costa Rica
                                     </div>
                                 </div>
                                 <div class="contact-info-item">
-                                    <i class="fas fa-envelope"></i>
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
                                     <div>
                                         <strong>Email:</strong><br>
-                                        allen@allenweb.click
+                                        <a href="mailto:allen@allenweb.click">allen@allenweb.click</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6 fade-up">
+                        <div class="col-md-6">
                             <div class="contact-card text-center">
                                 <h4 class="mb-4">
-                                    <i class="fas fa-download me-3"></i>
+                                    <i class="fas fa-download me-3" aria-hidden="true"></i>
                                     Resume
                                 </h4>
                                 <p class="mb-4">Download my complete resume to learn more about my experience and skills.</p>
-                                <a href="https://docs.google.com/document/d/1s7RcymR7bsFzlGoLFIKXatKfk30qS1uRKqEdCGBiDRE/edit?usp=share_link" 
-                                   target="_blank" class="btn-project">
-                                    <i class="fas fa-file-download"></i>
+                                <a href="https://docs.google.com/document/d/1s7RcymR7bsFzlGoLFIKXatKfk30qS1uRKqEdCGBiDRE/export?format=pdf"
+                                   target="_blank" rel="noopener noreferrer" class="btn-project">
+                                    <i class="fas fa-file-download" aria-hidden="true"></i>
                                     Download CV
                                 </a>
                             </div>
@@ -433,7 +531,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6">
-                    <p>&copy; 2026 Allen Suarez. All rights reserved.</p>
+                    <p>&copy; <span id="year">2026</span> Allen Suarez. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-end">
                     <p>Built with passion and dedication since 2022</p>
@@ -443,90 +541,133 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JavaScript -->
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+        // Footer year always up to date
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Respect reduced-motion: don't autoplay the carousel
+        const coursesCarousel = document.getElementById('coursesCarousel');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            coursesCarousel.removeAttribute('data-bs-ride');
+        }
+
+        // Close the mobile menu after picking a section
+        const navbarCollapse = document.getElementById('navbarNav');
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const collapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (collapse) collapse.hide();
             });
         });
 
-        // Active navigation link highlighting
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-            
+        // Active navigation link highlighting + back-to-top visibility
+        // (single scroll listener instead of two)
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const backToTop = document.getElementById('backToTop');
+
+        function onScroll() {
+            const scrollY = window.scrollY;
+
             let current = '';
             sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionHeight = section.offsetHeight;
-                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                if (scrollY >= section.offsetTop - 120) {
                     current = section.getAttribute('id');
                 }
             });
 
             navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
+                const isCurrent = link.getAttribute('href') === `#${current}`;
+                link.classList.toggle('active', isCurrent);
+                if (isCurrent) {
+                    link.setAttribute('aria-current', 'true');
+                } else {
+                    link.removeAttribute('aria-current');
                 }
             });
-        });
 
-        // Back to top button
-        const backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                backToTop.classList.add('show');
-            } else {
-                backToTop.classList.remove('show');
-            }
-        });
+            backToTop.classList.toggle('show', scrollY > 300);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
         backToTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+
+        // Runnable Python examples (Pyodide, loaded lazily on first Run).
+        // These replace the old external exercise links (that service shut down in 2026).
+        const PYODIDE_VERSION = 'v0.27.7';
+        const PYODIDE_INDEX_URL = `https://cdn.jsdelivr.net/pyodide/${PYODIDE_VERSION}/full/`;
+        let pyodidePromise = null;
+
+        function loadPyodideInstance() {
+            if (!pyodidePromise) {
+                pyodidePromise = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = PYODIDE_INDEX_URL + 'pyodide.js';
+                    script.onload = () => {
+                        loadPyodide({ indexURL: PYODIDE_INDEX_URL })
+                            .then(resolve)
+                            .catch(reject);
+                    };
+                    script.onerror = () => reject(new Error('Could not load the Python runtime from the CDN.'));
+                    document.head.appendChild(script);
+                });
+            }
+            return pyodidePromise;
+        }
+
+        document.querySelectorAll('.run-example').forEach(button => {
+            button.addEventListener('click', async () => {
+                const box = button.closest('.example-box');
+                const code = box.querySelector('.example-code code').innerText;
+                const output = box.querySelector('.example-output');
+                const originalLabel = button.innerHTML;
+
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin me-1" aria-hidden="true"></i>Loading Python…';
+                output.hidden = false;
+                output.textContent = '';
+
+                try {
+                    const pyodide = await loadPyodideInstance();
+                    let captured = '';
+                    pyodide.setStdout({ batched: s => { captured += s + '\n'; } });
+                    pyodide.setStderr({ batched: s => { captured += s + '\n'; } });
+                    await pyodide.runPythonAsync(code);
+                    output.textContent = captured.trim() ? captured.trim() : '(no output)';
+                } catch (error) {
+                    output.textContent = 'Error: ' + (error.message || error);
+                } finally {
+                    button.disabled = false;
+                    button.innerHTML = originalLabel;
+                }
             });
         });
 
         // Fade up animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
         document.querySelectorAll('.fade-up').forEach(el => {
             observer.observe(el);
-        });
-
-        // Initialize tooltips if any
-        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl);
         });
     </script>
 </body>
